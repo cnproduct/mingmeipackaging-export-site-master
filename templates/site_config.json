@@ -7,8 +7,8 @@
   "industry": "custom_paper_packaging_mailers_and_displays",
   "email": "{{OFFICIAL_INQUIRY_EMAIL}}",
   "email_secondary": "{{OFFICIAL_INQUIRY_EMAIL}}",
-  "phone": "+86-769-85315668",
-  "mobile": "+86-13751213177",
+  "phone": "",
+  "mobile": "",
   "contact_person": "Mr. Peng Xianzhi (彭先智)",
   "address": "No. 2 Nange 7th Road, Daojiao Town, Dongguan City, Guangdong Province, China",
   "address_zh": "广东省东莞市道滘镇南阁七路2号",
@@ -30,5 +30,6 @@
   "secondary_color": "#0F172A",
   "accent_color": "#C8A24A",
   "accent_light": "#E5C778",
-  "indexnow_key": "{{INDEXNOW_KEY}}"
+  "indexnow_key": "{{INDEXNOW_KEY}}",
+  "gsc_verification_meta": ""
 }

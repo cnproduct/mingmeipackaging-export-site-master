@@ -34,6 +34,8 @@ FORBIDDEN_PATTERNS = [
     r"cutleryoem\.com",
     r"\bjinmo\b",
     r"\byiwu\b",
+    r"85315668",
+    r"13751213177",
 ]
 PLACEHOLDER_RE = re.compile(r"\{\{[a-zA-Z0-9_]+\}\}")
 EMAIL_RE = re.compile(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}")

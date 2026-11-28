@@ -36,6 +36,8 @@ DIST_DIR.mkdir(parents=True, exist_ok=True)
 shutil.copytree(SITE_DIR / "images", DIST_DIR / "images")
 shutil.copy(SITE_DIR / "favicon.ico", DIST_DIR / "favicon.ico")
 shutil.copy(SITE_DIR / "site.webmanifest", DIST_DIR / "site.webmanifest")
+for g_ver in SITE_DIR.glob("google*.html"):
+    shutil.copy(g_ver, DIST_DIR / g_ver.name)
 
 DOMAIN = f"https://{CONFIG['domain']}"
 EMAIL = CONFIG["email"]
@@ -92,7 +94,7 @@ HEADER_HTML = f"""
   <div class="top-bar">
     <div class="container top-bar-inner">
       <span>Factory: Daojiao, Dongguan (18,300 m² • Intertek Audited) | FOB Shenzhen / Guangzhou</span>
-      <span>Email: <a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a> | Tel: {esc(CONFIG['phone'])}</span>
+      <span>Email: <a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a> | Fast 12h Direct Factory RFQ</span>
     </div>
   </div>
   <div class="nav-container container">
@@ -158,7 +160,6 @@ FOOTER_HTML = f"""
       <p style="color: #CBD5E1; font-size: 0.9rem;">
         <strong>Email:</strong> <a href="mailto:{esc(EMAIL)}" style="color: {esc(CONFIG['accent_light'])};">{esc(EMAIL)}</a><br>
         <strong>Contact:</strong> {esc(CONFIG['contact_person'])}<br>
-        <strong>Tel:</strong> {esc(CONFIG['phone'])}<br>
         <strong>3-Min Response Rate:</strong> 98.67%
       </p>
       <div style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.4rem;">
@@ -329,7 +330,7 @@ def rfq_section_html(default_sku: str = "Custom Corrugated / Rigid Packaging") -
             <li>✓ 18,300 m² Intertek-Audited Plant • 10 Production Lines • 35 Machines</li>
             <li>✓ ISO 9001 (U24Q2GZ8030744R0M) &amp; FSC (TSUD-COC-000317) Certified</li>
             <li>✓ Direct Inquiry Email: <a href="mailto:{esc(EMAIL)}" style="color: {esc(CONFIG['accent_light'])}; font-weight: 700;">{esc(EMAIL)}</a></li>
-            <li>✓ Tel: {esc(CONFIG['phone'])} • Contact: {esc(CONFIG['contact_person'])}</li>
+            <li>✓ Verified KPIs: 67.6% Repeat Buyer Rate • 0.00% Quality Return Rate</li>
           </ul>
         </div>
         <form class="rfq-form" data-target-email="{esc(EMAIL)}">
@@ -372,6 +373,7 @@ def wrap_html(title: str, desc: str, keywords: str, canonical: str, json_ld, con
   <meta name="description" content="{esc(desc)}">
   <meta name="keywords" content="{esc(keywords)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  {f'<meta name="google-site-verification" content="{esc(CONFIG["gsc_verification_meta"])}">' if CONFIG.get("gsc_verification_meta") else ''}
   <link rel="canonical" href="{DOMAIN}{esc(canonical)}">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
@@ -436,7 +438,6 @@ INDEX_JSON_LD = {
                 "@type": "ContactPoint",
                 "contactType": "sales",
                 "email": EMAIL,
-                "telephone": CONFIG["phone"],
                 "availableLanguage": ["English", "Chinese", "Russian"],
             },
             "knowsAbout": [

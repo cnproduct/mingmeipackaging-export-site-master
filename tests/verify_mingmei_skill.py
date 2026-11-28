@@ -16,6 +16,7 @@ leak_patterns = [
     (re.compile(r"sk-[a-zA-Z0-9]{20,}"), "OpenAI/API key"),
     (re.compile(r"ghp_[a-zA-Z0-9]{20,}"), "GitHub PAT"),
     (re.compile(r"gho_[a-zA-Z0-9]{20,}"), "GitHub OAuth token"),
+    (re.compile(r"DEPLOY_PASS=(?!your-)[^\s'\"]+"), "non-placeholder DEPLOY_PASS"),
     (re.compile(r"widewaygroup\.com|shdhygiene\.com|customgiftboxoem\.com|customcartonoem\.com|customcharmsoem\.com", re.I), "legacy template domain"),
 ]
 
@@ -28,6 +29,9 @@ for root_dir, _, files in os.walk(SKILL_ROOT):
         if fpath.suffix in {".py", ".md", ".json", ".txt", ".js", ".example"}:
             txt = fpath.read_text(encoding="utf-8", errors="ignore")
             for pat, label in leak_patterns:
+                # Allow pattern definitions inside verify_mingmei_skill.py itself
+                if f == "verify_mingmei_skill.py":
+                    continue
                 # Allow forbidden list inside verify_preflight_security.py itself
                 if f == "verify_preflight_security.py" and label == "legacy template domain":
                     continue

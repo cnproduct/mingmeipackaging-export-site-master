@@ -73,7 +73,7 @@ def deploy(dist_dir: Path):
     env = os.environ.copy()
     env["COPYFILE_DISABLE"] = "1"
     subprocess.run(["tar", "-czf", str(tar_path), "-C", str(dist_dir), "."], env=env, check=True)
-    run_pty(["scp", "-P", port, "-o", "StrictHostKeyChecking=no", str(tar_path), f"{user}@{host}:/tmp/mingmei_site_dist_upload.tar.gz"], pw)
+    run_pty(["scp", "-P", port, "-o", "StrictHostKeyChecking=no", "-o", "PubkeyAuthentication=no", str(tar_path), f"{user}@{host}:/tmp/mingmei_site_dist_upload.tar.gz"], pw)
     remote = (
         f"mkdir -p {webroot} && rm -rf {webroot}/* && "
         f"tar -xzf /tmp/mingmei_site_dist_upload.tar.gz -C {webroot} && "
@@ -83,7 +83,7 @@ def deploy(dist_dir: Path):
     )
     if pw:
         remote = f"echo '{pw}' | sudo -S bash -c \"{remote}\""
-    print(run_pty(["ssh", "-p", port, "-o", "StrictHostKeyChecking=no", f"{user}@{host}", remote], pw))
+    print(run_pty(["ssh", "-p", port, "-o", "StrictHostKeyChecking=no", "-o", "PubkeyAuthentication=no", f"{user}@{host}", remote], pw))
     tar_path.unlink(missing_ok=True)
 
 
@@ -103,17 +103,18 @@ def push_indexnow(dist_dir: Path):
         "keyLocation": f"{BASE_URL}/{INDEXNOW_KEY}.txt",
         "urlList": urls,
     }).encode("utf-8")
-    req = urllib.request.Request(
-        "https://api.indexnow.org/indexnow",
-        data=payload,
-        headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=25, context=ssl.create_default_context()) as resp:
-            print(f"IndexNow HTTP {resp.status}: pushed {len(urls)} URLs")
-    except Exception as e:
-        print(f"IndexNow note ({len(urls)} URLs prepared): {e}")
+    for ep in ("https://www.bing.com/indexnow", "https://api.indexnow.org/indexnow"):
+        req = urllib.request.Request(
+            ep,
+            data=payload,
+            headers={"Content-Type": "application/json; charset=utf-8"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=25, context=ssl.create_default_context()) as resp:
+                print(f"IndexNow [{ep}] HTTP {resp.status}: pushed {len(urls)} URLs")
+        except Exception as e:
+            print(f"IndexNow [{ep}] note ({len(urls)} URLs prepared): {e}")
 
 
 def main():

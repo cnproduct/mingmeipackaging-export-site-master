@@ -17,14 +17,14 @@ server {
     index index.html;
 
     location / {
-        try_files $uri $uri/ =404;
+        try_files $uri $uri/index.html $uri/ =404;
     }
 }
 ```
 
 ## 3. Deploy + IndexNow + Google Search Console
 ```bash
-export DEPLOY_HOST=... DEPLOY_PORT=22 DEPLOY_USER=... DEPLOY_PASS=... DEPLOY_PATH=/var/www/<your-domain>
+export DEPLOY_HOST=your-host DEPLOY_PORT=2222 DEPLOY_USER=your-user DEPLOY_PASS=your-ssh-password DEPLOY_PATH=/var/www/<your-domain>
 export SITE_DOMAIN=<your-domain>
 python3 scripts/deploy_and_submit_gsc.py --deploy --indexnow
 ego-browser nodejs < scripts/gsc_submit_sitemaps.js
