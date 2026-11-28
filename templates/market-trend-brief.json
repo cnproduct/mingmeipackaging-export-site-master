@@ -1,0 +1,53 @@
+{
+  "enterprise": "Dongguan Mingmei Printing Products Co., Ltd.",
+  "brand": "MINGMEI",
+  "domain": "paperpackageoem.com",
+  "updated_at": "2026-11-28",
+  "window": "7d_30d_fusion",
+  "trending_niches": [
+    {
+      "niche": "Tear-Strip & Dual-Tape DTC Corrugated Mailers",
+      "category_slug": "corrugated-mailer-boxes",
+      "breakout_keywords": [
+        "tear strip corrugated mailer box custom",
+        "double adhesive tape return ecommerce box",
+        "inside out printed FEFCO 0427 mailer"
+      ],
+      "engineering_focus": "Glue-free self-locking E-flute/B-flute with inline pull-tab and secondary return seal strip reducing 3PL packing labor by 35%.",
+      "guide_url": "/guides/corrugated-mailer-box-engineering-guide"
+    },
+    {
+      "niche": "Pop-Toy Blind Box & 24-Grid Advent Calendar Cartons",
+      "category_slug": "blind-box-toy-card-packaging",
+      "breakout_keywords": [
+        "custom blind box packaging tear strip",
+        "24 grid countdown advent calendar box OEM",
+        "CCC certified toy display PDQ box"
+      ],
+      "engineering_focus": "Tamper-evident perforated zipper cartons + CCC 2025012202807626 compliance + matching 6-pack/12-pack countertop PDQ trays.",
+      "guide_url": "/guides/blind-box-advent-calendar-oem-guide"
+    },
+    {
+      "niche": "FSC & Biodegradable Honeycomb Paperboard (EU PPWR)",
+      "category_slug": "eco-honeycomb-kraft-boxes",
+      "breakout_keywords": [
+        "honeycomb paperboard insert zero plastic box",
+        "FSC TSUD-COC-000317 kraft gift box",
+        "EU PPWR recyclable mono-material carton"
+      ],
+      "engineering_focus": "10mm-15mm honeycomb shock-absorbing inner trays replacing petroleum EVA foam, paired with unlaminated FSC kraft and soy inks.",
+      "guide_url": "/guides/fsc-honeycomb-sustainable-packaging"
+    },
+    {
+      "niche": "Tool-Free Corrugated POP Floor Displays",
+      "category_slug": "corrugated-pop-floor-displays",
+      "breakout_keywords": [
+        "pop up corrugated floor display stand",
+        "flat pack supermarket cardboard display rack",
+        "heavy duty BE flute retail floor display"
+      ],
+      "engineering_focus": "30-second instant pop-up or flat-pack knockdown floor stands engineered with BE-flute vertical ribs supporting 15-30 kg per tier.",
+      "guide_url": "/guides/corrugated-pop-floor-display-guide"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "project": "mingmeipackaging-export-site-master",
+  "enterprise": "Dongguan Mingmei Printing Products Co., Ltd.",
+  "domain": "paperpackageoem.com",
+  "cred_model": "2+1",
+  "audit_policy": {
+    "zero_raw_external_links": true,
+    "ftc_disclosure_on_soft_represent": true,
+    "grounded_in_verified_facts": true
+  },
+  "schedule": [
+    {
+      "week": "W1",
+      "slot": "W1-S1",
+      "subreddit": "r/ecommerce",
+      "type": "PURE_VALUE",
+      "topic": "E-Flute vs B-Flute Corrugated Mailers: When Dual Return Tape & Tear-Strips Cut Fulfillment Friction",
+      "draft": "If you are shipping apparel or skincare kits DTC, the switch from standard tape-sealed RSC cartons to FEFCO 0427 mailers with an inline tear-strip and secondary peel-and-seal strip solves two headaches: (1) zero box-cutter damage during customer unboxing, and (2) customers reuse the same carton for returns. For prints with tight brand colors or foil, E-flute (1.5-1.8mm) gives a smoother outer liner; for heavier glass jars or multi-item kits over 2kg, step up to B-flute (2.5-3.0mm) or double-wall BE-flute.",
+      "audit_score": "100/100",
+      "status": "READY"
+    },
+    {
+      "week": "W1",
+      "slot": "W1-S2",
+      "subreddit": "r/smallbusiness",
+      "type": "PURE_VALUE",
+      "topic": "Replacing EVA Foam with Honeycomb Paperboard Inserts to Meet EU PPWR Curbside Recyclability",
+      "draft": "Brands exporting into Germany and the broader EU are running into higher EPR fees when shipping mixed-material EVA foam inside paper boxes. One practical engineering swap is die-cut 10mm-15mm honeycomb paperboard cradles inside an unlaminated FSC-certified kraft box printed with soy/water-based inks. It absorbs drop shock well for ceramic mugs, tea tins, and dropper bottles while keeping the entire unit mono-material paper.",
+      "audit_score": "100/100",
+      "status": "READY"
+    },
+    {
+      "week": "W1",
+      "slot": "W1-S3",
+      "subreddit": "r/packaging",
+      "type": "SOFT_REPRESENT",
+      "topic": "Sourcing Audit-Ready Blind Box & 24-Grid Advent Calendar Cartons from Guangdong",
+      "draft": "Disclosure: I work on packaging engineering with Dongguan Mingmei Printing (MINGMEI, an Intertek-audited 18,300 m² plant in Dongguan with ISO 9001, FSC Chain-of-Custody, and CCC toy packaging certification). When brands launch blind boxes or 24-door countdown advent calendars, the biggest failure point is weak perforated zippers that tear crooked or let buyers peek inside. Running inline die-cut tear perforations on 350g-400g SBS cardstock paired with a 12-pack PDQ counter tray keeps retail presentation crisp. Happy to share dieline tolerance tips if anyone is tooling a holiday run.",
+      "audit_score": "100/100",
+      "status": "READY"
+    },
+    {
+      "week": "W2",
+      "slot": "W2-S1",
+      "subreddit": "r/FulfillmentByAmazon",
+      "type": "PURE_VALUE",
+      "topic": "Pre-Press Checklist Before Sending Your Packaging Dieline to Any Printing Factory",
+      "draft": "Before approving a custom mailer or cosmetic box production run, always verify four pre-press details: (1) 3mm external bleed on all CMYK artwork edges, (2) Hot Foil, Spot UV, and Emboss elements separated onto dedicated vector spot layers, (3) inside-out crease allowance adjusted to the exact flute caliper (E-flute vs B-flute), and (4) ISTA drop check with the real product weight inside the insert—not an empty white dummy.",
+      "audit_score": "100/100",
+      "status": "READY"
+    },
+    {
+      "week": "W2",
+      "slot": "W2-S2",
+      "subreddit": "r/beautyindustry",
+      "type": "PURE_VALUE",
+      "topic": "Protecting Glass Serum & Freeze-Dried Ampoules Inside Rigid Flip-Top Gift Boxes",
+      "draft": "Glass ampoules and dropper bottles fail transit tests most often at the neck shoulder or base corner when cradled in overly soft sponge. A higher-density die-cut EVA cradle with velvet flocking or a multi-wall folded paperboard lock holds the bottle neck rigid inside a 1200g greyboard magnetic book box, while reverse spot UV on 350g metallic cardstock adds shelf contrast without raising breakage risk.",
+      "audit_score": "100/100",
+      "status": "READY"
+    },
+    {
+      "week": "W2",
+      "slot": "W2-S3",
+      "subreddit": "r/retail",
+      "type": "SOFT_REPRESENT",
+      "topic": "Flat-Pack vs Pre-Assembled Pop-Up Corrugated Floor Display Stands for Retail Chains",
+      "draft": "Disclosure: I represent Dongguan Mingmei Printing (MINGMEI, 10 production lines in Dongguan, Guangdong). Retail merchandisers often debate shipping pre-assembled instant pop-up cardboard displays versus knockdown flat-pack floor stands. Flat-pack 5-ply BE-flute kits cut ocean freight volume dramatically, whereas pre-assembled elastic pop-up racks save store staff setup time on launch day. With vertical support ribs, BE-flute shelves comfortably carry 15-30 kg per tier when paired with a water-resistant base mop guard.",
+      "audit_score": "100/100",
+      "status": "READY"
+    }
+  ]
+}
