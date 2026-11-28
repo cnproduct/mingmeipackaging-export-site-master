@@ -4,6 +4,7 @@ Generate dual-contrast vector brand assets (SVG logos, favicon, manifest, OG cov
 and category-specific standalone vector SVGs (800x600, zero external filters/Chinese text)
 for Dongguan Mingmei Printing Products Co., Ltd. (MINGMEI / paperpackageoem.com).
 """
+import html
 import json
 from pathlib import Path
 
@@ -211,9 +212,9 @@ def render_shape(shape: str, pri: str, sec: str, acc: str) -> str:
 def render_product_svg(product: dict) -> str:
     cat_id = product["category_id"]
     t = THEMES.get(cat_id, THEMES["corrugated-mailer-boxes"])
-    sku = product["sku"]
-    cat_short = product["category_name"].split("&")[0].strip()[:34]
-    title_short = product["title"][:44]
+    sku = html.escape(product["sku"], quote=True)
+    cat_short = html.escape(product["category_name"].split("&")[0].strip()[:34], quote=True)
+    title_short = html.escape(product["title"][:44], quote=True)
     shape_svg = render_shape(t["shape"], t["pri"], t["sec"], t["acc"])
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
   <rect width="800" height="600" fill="{t['bg']}"/>

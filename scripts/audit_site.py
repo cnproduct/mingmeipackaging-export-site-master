@@ -82,6 +82,13 @@ for root_dir, _, files in os.walk(DIST):
             if not target.exists():
                 errors.append(f"{rel} references missing image {img_src}")
 
+# Verify all SVGs parse as valid XML
+for svg_file in (DIST / "images").rglob("*.svg"):
+    try:
+        ET.fromstring(svg_file.read_text(encoding="utf-8"))
+    except Exception as e:
+        errors.append(f"Invalid SVG XML in {svg_file.relative_to(DIST)}: {e}")
+
 print(f"Total HTML pages audited: {total_pages}")
 if errors:
     print(f"FAILED with {len(errors)} errors:")
