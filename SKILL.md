@@ -15,8 +15,8 @@ Portable cross-agent skill (compatible with **Antigravity**, **Codex CLI**, and 
 
 ## End-to-End Pipeline
 1. **Enterprise Knowledge Base (`scripts/build_kb.py`)**: 21-module RenWork Export KB locked to verified Dongguan factory facts.
-2. **8-Category Catalog Compiler (`scripts/import_catalog.py`)**: Compiles 240 SKUs across 8 B2B packaging hubs with 100% unique Clean URLs.
-3. **Dual-Contrast Vector Assets (`scripts/make_brand_assets.py`)**: Deep Forest Emerald + Obsidian Slate + Champagne Brass logos, OG cover, and 240 standalone product SVGs.
-4. **Clean-URL Static Site Compiler (`scripts/build_site.py`)**: Compiles 498 Clean-URL HTML pages with WAI-ARIA breadcrumbs, `BreadcrumbList` / `Product` / `HowTo` / `FAQPage` JSON-LD, BLUF summaries, and EU MA-DPP Node 100015 passports.
-5. **Dual Audit & Pre-Flight Security Gate (`scripts/audit_site.py` & `scripts/verify_preflight_security.py`)**: Enforces 100/100 SEO, Clean-URL, image integrity, and zero template/email leakage.
+2. **Catalog & Real Photo Importer (`scripts/import_catalog.py`, `scripts/upgrade_catalog_real_photos.py`)**: Compiles 260 SKUs across 9 B2B packaging hubs with 100% unique Clean URLs and Apple Swift Vision OCR-verified Chinese-free real `.jpg` photographs.
+3. **Brand Assets & OCR Verification (`scripts/make_brand_assets.py`, `scripts/fetch_and_ocr_photos.py`)**: Deep Forest Emerald + Obsidian Slate + Champagne Brass logos, OG cover, and Swift Vision OCR filter (`ZH_COUNT == 0`).
+4. **Clean-URL Static Site Compiler (`scripts/build_site.py`)**: Compiles 539 Clean-URL HTML pages with WAI-ARIA breadcrumbs, `BreadcrumbList` / `Product` / `HowTo` / `FAQPage` JSON-LD, BLUF summaries, and EU MA-DPP Node 100015 passports.
+5. **Tri-Gate Audit (`scripts/audit_site.py`, `scripts/audit_real_photos_ocr.py`, `scripts/verify_preflight_security.py`)**: Enforces 100/100 SEO, 0 SVG product placeholders, 0 Chinese-flagged product photos, and 0 template/phone/email leaks.
 6. **Domain Migration & Deployment (`scripts/migrate_domain.py`, `scripts/deploy_and_submit_gsc.py`, `scripts/gsc_submit_sitemaps.js`)**: One-command domain migration, SSH upload, IndexNow push, and Google Search Console sitemap submission.

@@ -78,6 +78,8 @@ for root_dir, _, files in os.walk(DIST):
                 errors.append(f"{rel} missing BreadcrumbList JSON-LD")
 
         for img_src in re.findall(r'src="(/images/[^"?]+)', txt):
+            if img_src.startswith("/images/products/") and img_src.lower().endswith(".svg"):
+                errors.append(f"{rel} uses legacy SVG product image {img_src}")
             target = DIST / img_src.lstrip("/")
             if not target.exists():
                 errors.append(f"{rel} references missing image {img_src}")

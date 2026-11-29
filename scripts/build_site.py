@@ -239,6 +239,7 @@ img {{ max-width: 100%; height: auto; display: block; }}
 .grid-4 {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; }}
 .card {{ background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(15,23,42,0.04); transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }}
 .card:hover {{ transform: translateY(-3px); box-shadow: 0 12px 24px rgba(15,23,42,0.08); }}
+.product-photo {{ width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #F8FAFC; border-bottom: 1px solid var(--border-color); }}
 .card-body {{ padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }}
 .card-title {{ font-size: 1.08rem; font-weight: 700; margin-bottom: 0.45rem; color: var(--secondary); }}
 .card-meta {{ font-size: 0.82rem; color: var(--primary); font-weight: 700; margin-bottom: 0.55rem; }}
@@ -489,7 +490,7 @@ featured_html = "".join(
     f"""
     <article class="card">
       <a href="{esc(p['clean_url'])}">
-        <img src="{esc(p['image'])}?v={VER}" alt="{esc(p['title'])}" width="800" height="600" loading="lazy">
+        <img src="{esc(p['image'])}?v={VER}" alt="{esc(p['title'])}" width="800" height="800" class="product-photo" loading="lazy">
       </a>
       <div class="card-body">
         <div class="card-meta">{esc(p['sku'])} • {esc(p['category_name'].split('&')[0].strip())}</div>
@@ -541,8 +542,8 @@ INDEX_CONTENT = f"""
 
 <section class="section section-alt">
   <div class="container">
-    <h2 class="section-title">8 Core Export Packaging Hubs ({len(CATALOG['products'])} Verified SKUs)</h2>
-    <p class="section-subtitle">Engineered across 10 specialized production lines for cross-border e-commerce, beauty, collectibles, fragrance, eco retail, and FMCG merchandising.</p>
+    <h2 class="section-title">{len(CATALOG['categories'])} Core Export Packaging Hubs ({len(CATALOG['products'])} Verified SKUs)</h2>
+    <p class="section-subtitle">Engineered across 10 specialized production lines for cross-border e-commerce, beauty, collectibles, fragrance, eco retail, apparel displays, and FMCG merchandising.</p>
     <div class="grid-4">{cat_cards_html}</div>
   </div>
 </section>
@@ -568,7 +569,7 @@ INDEX_CONTENT = f"""
 <section class="section section-alt">
   <div class="container">
     <h2 class="section-title">Featured Custom Packaging Structures</h2>
-    <p class="section-subtitle">One flagship structural solution from each of our 8 export hubs with EU MA-DPP digital product passport traceability.</p>
+    <p class="section-subtitle">One flagship structural solution from each of our {len(CATALOG['categories'])} export hubs with real factory photography and EU MA-DPP traceability.</p>
     <div class="grid-4">{featured_html}</div>
   </div>
 </section>
@@ -618,7 +619,7 @@ for cat in CATALOG["categories"]:
         f"""
         <article class="card">
           <a href="{esc(p['clean_url'])}">
-            <img src="{esc(p['image'])}?v={VER}" alt="{esc(p['title'])}" width="800" height="600" loading="lazy">
+            <img src="{esc(p['image'])}?v={VER}" alt="{esc(p['title'])}" width="800" height="800" class="product-photo" loading="lazy">
           </a>
           <div class="card-body">
             <div class="card-meta">{esc(p['sku'])}</div>
@@ -707,7 +708,7 @@ for p in CATALOG["products"]:
       {breadcrumb_html(crumbs)}
       <div class="grid-2" style="align-items:start; margin-bottom:2.5rem;">
         <div class="card">
-          <img src="{esc(p['image'])}?v={VER}" alt="{esc(p['title'])}" width="800" height="600">
+          <img src="{esc(p['image'])}?v={VER}" alt="{esc(p['title'])}" width="800" height="800" class="product-photo">
         </div>
         <div>
           <span class="badge badge-emerald" style="margin-bottom:0.6rem;">SKU: {esc(p['sku'])} • {esc(p['category_name'])}</span>
